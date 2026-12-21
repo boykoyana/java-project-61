@@ -1,0 +1,49 @@
+# Ignore Gradle project-specific cache directory
+.gradle
+
+# Ignore Gradle build output directory
+build
+
+# Ignore Kotlin plugin data
+.kotlin
+
+# Игнорируем директорию в любой директории проекта
+node_modules/
+
+# Ignore all logfiles and tempfiles.
+log/*
+tmp/*
+!log/.keep
+!tmp/.keep
+
+# Ignore coverage files
+/coverage
+.tool-versions
+.idea/
+app/assets/builds/
+
+bin
+
+# Ignore Gradle project-specific cache directory
+.gradle
+.project
+
+# Ignore Gradle build output directory
+build
+
+*.db
+
+.classpath
+.factorypath
+.settings
+.class
+.PVS-Studio/
+
+# IDE
+.vscode/
+.specstory/
+.claude/
+
+# Configs
+config.json
+
