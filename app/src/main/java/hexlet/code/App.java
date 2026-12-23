@@ -7,10 +7,37 @@ import java.util.Scanner;
 
 public class App {
     public static void main(String[] args) {
-        System.out.println("Welcome to the Brain Games!");
         Scanner scanner = new Scanner(System.in);
         Cli handler = new Cli();
-        handler.handleInput(scanner);
+        Even gameEven = new Even();
+
+        System.out.print(
+                "Please enter the game number and press Enter.\n1 - Greet\n2 - Even\n0 - Exit\nYour choice: ");
+        String answer = scanner.nextLine();
+
+        int choice = Integer.parseInt(answer);
+
+        if (choice == 1) {
+            handler.handleInput(scanner);
+        } else if (choice == 2) {
+            gameEven.startEven(scanner);
+        } else if (choice == 0) {
+            return;
+        }
         scanner.close();
+
+        // снизу будет начало правильного кода вверху ещё понадобится
+        // System.out.println("Please enter the game number and press Enter.\n1 - Greet\n2 - Even\n3
+        // - Calc\n4 - GCD\n5 - Progression\n6 - Prime\n0 - Exit\nYour choice: ");
     }
 }
+
+// Please enter the game number and press Enter. - начало запучтив ./app
+// 1 - Greet
+// 2 - Even
+// 3 - Calc
+// 4 - GCD
+// 5 - Progression
+// 6 - Prime
+// 0 - Exit
+// Your choice: 5
