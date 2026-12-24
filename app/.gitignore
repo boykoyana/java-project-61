@@ -47,3 +47,6 @@ build
 # Configs
 config.json
 
+# Ignore file asciinema
+demo.cast
+
