@@ -23,7 +23,7 @@ cd java-project-61
 ## Использование
 
 <!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
-
+Asciinema: https://asciinema.org/a/m8ypdG9T6IUbbWHH 
 ---
 
 <details>
