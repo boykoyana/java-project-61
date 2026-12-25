@@ -3,32 +3,30 @@
  */
 package hexlet.code;
 
+import hexlet.code.games.*;
 import java.util.Scanner;
 
 public class App {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        Cli handler = new Cli();
-        Even gameEven = new Even();
+        Engine engine = new Engine();
+        Cli cli = new Cli();
 
-        System.out.print(
-                "Please enter the game number and press Enter.\n1 - Greet\n2 - Even\n0 - Exit\nYour choice: ");
-        String answer = scanner.nextLine();
+        while (true) {
+            System.out.print(
+                    "Please enter the game number and press Enter.\n1 - Greet\n2 - Even\n3 - Calc\n0 - Exit\nYour choice: ");
+            String choice = scanner.nextLine();
 
-        int choice = Integer.parseInt(answer);
-
-        if (choice == 1) {
-            handler.handleInput(scanner);
-        } else if (choice == 2) {
-            gameEven.startEven(scanner);
-        } else if (choice == 0) {
-            return;
+            if (choice.equals("1")) {
+                cli.handleInput(scanner);
+            } else if (choice.equals("2")) {
+                engine.start(scanner, cli, new Even());
+            } else if (choice.equals("3")) {
+                engine.start(scanner, cli, new Calc());
+            } else if (choice.equals("0")) {
+                return;
+            }
         }
-        scanner.close();
-
-        // снизу будет начало правильного кода вверху ещё понадобится
-        // System.out.println("Please enter the game number and press Enter.\n1 - Greet\n2 - Even\n3
-        // - Calc\n4 - GCD\n5 - Progression\n6 - Prime\n0 - Exit\nYour choice: ");
     }
 }
 
