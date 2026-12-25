@@ -23,7 +23,8 @@ cd java-project-61
 ## Использование
 
 <!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
-Asciinema: https://asciinema.org/a/m8ypdG9T6IUbbWHH 
+Asciinema Even-game: https://asciinema.org/a/CZrjCjogRodiNaDQ
+Asciinema Calc-game: https://asciinema.org/a/jGL8ih4czlYLZXtl
 ---
 
 <details>
