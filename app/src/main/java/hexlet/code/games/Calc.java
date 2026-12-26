@@ -1,4 +1,4 @@
-// Игра калькулятор
+// Игра "калькулятор"
 package hexlet.code.games;
 
 import java.util.Random;
@@ -13,8 +13,8 @@ public class Calc implements Game {
     }
 
     public String getQuestion() {
-        int num1 = random.nextInt(20)+1; // Случайное число
-        int num2 = random.nextInt(10)+1; // Случайное число
+        int num1 = random.nextInt(20) + 1; // Случайное число
+        int num2 = random.nextInt(10) + 1; // Случайное число
         int operator = random.nextInt(3);
         String operat = ""; // Запишется нужный оператор +, - или *
 
