@@ -13,8 +13,9 @@ public class App {
         Cli cli = new Cli();
 
         while (true) {
-            System.out.print(
-                    "Please enter the game number and press Enter.\n1 - Greet\n2 - Even\n3 - Calc\n0 - Exit\nYour choice: ");
+            System.out.print("Please enter the game number and press Enter.");
+            System.out.print("\n1 - Greet\n2 - Even\n3 - Calc\n4 - GCD\n0 - Exit");
+            System.out.print("\nYour choice: ");
             String choice = scanner.nextLine();
 
             if (choice.equals("1")) {
@@ -23,6 +24,8 @@ public class App {
                 engine.start(scanner, cli, new Even());
             } else if (choice.equals("3")) {
                 engine.start(scanner, cli, new Calc());
+            } else if (choice.equals("4")) {
+                engine.start(scanner, cli, new GCD());
             } else if (choice.equals("0")) {
                 return;
             }
