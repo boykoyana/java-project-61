@@ -26,6 +26,7 @@ cd java-project-61
 Asciinema Even-game: https://asciinema.org/a/CZrjCjogRodiNaDQ
 Asciinema Calc-game: https://asciinema.org/a/jGL8ih4czlYLZXtl
 Asciinema GCD-game: https://asciinema.org/a/v7liUKW69jFeyAHC
+Asciinema Progression-game: https://asciinema.org/a/E4VeXyGfphxEAHuf
 ---
 
 <details>
