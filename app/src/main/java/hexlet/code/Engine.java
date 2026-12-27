@@ -16,6 +16,14 @@ public class Engine {
             String answer = scanner.nextLine();
             String correctAnswer = game.getCorrectAnswer();
 
+            // Проверка формата ответа для игры Even и Prime
+            if (correctAnswer.equalsIgnoreCase("no") || correctAnswer.equalsIgnoreCase("yes")) {
+                if (!(answer.equalsIgnoreCase("no")) & !(answer.equalsIgnoreCase("yes"))) {
+                    System.out.println("Invalid format. Enter 'yes' or 'no'.\n");
+                    return;
+                }
+            }
+
             // Проверка ответа игрока с правильным ответом
             if (answer.equalsIgnoreCase(correctAnswer)) {
                 System.out.println("Correct!");
@@ -26,18 +34,9 @@ public class Engine {
                                 + answer
                                 + "' is the wrong answer ;(. The correct answer was '"
                                 + correctAnswer
-                                + "'.\nLet's try again, "
-                                + cli.getName()
-                                + "!\n");
+                                + "'.");
+                System.out.println("Let's try again, " + cli.getName() + "!\n");
                 return;
-            }
-
-            // Проверка формата ответа для игры Even
-            if (correctAnswer.equalsIgnoreCase("no") || answer.equalsIgnoreCase("yes")) {
-                if (!(answer.equalsIgnoreCase("no")) & !(answer.equalsIgnoreCase("yes"))) {
-                    System.out.println("Invalid format. Enter 'yes' or 'no'.\n");
-                    return;
-                }
             }
         }
         System.out.println("Congratulations, " + cli.getName() + "!\n");
