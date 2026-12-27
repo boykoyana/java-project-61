@@ -23,11 +23,11 @@ cd java-project-61
 ## Использование
 
 <!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
-Asciinema Even-game: https://asciinema.org/a/CZrjCjogRodiNaDQ
-Asciinema Calc-game: https://asciinema.org/a/jGL8ih4czlYLZXtl
-Asciinema GCD-game: https://asciinema.org/a/v7liUKW69jFeyAHC
-Asciinema Progression-game: https://asciinema.org/a/E4VeXyGfphxEAHuf
-Asciinema Prime-game: https://asciinema.org/a/qFA5PKQ5UhTWLP0F
+Asciinema Even-game: https://asciinema.org/a/2JOZtEqtzqFU0fXk
+Asciinema Calc-game: https://asciinema.org/a/Fh7x9S5N90ohwWXI
+Asciinema GCD-game: https://asciinema.org/a/lbitczts16HF6XSZ
+Asciinema Progression-game:  https://asciinema.org/a/Eb1e0D7losgRqgK5
+Asciinema Prime-game: https://asciinema.org/a/RRuIoXTFa3SiGjbM
 ---
 
 <details>
