@@ -14,7 +14,7 @@ public class App {
 
         while (true) {
             System.out.print("Please enter the game number and press Enter.");
-            System.out.print("\n1 - Greet\n2 - Even\n3 - Calc\n4 - GCD\n0 - Exit");
+            System.out.print("\n1 - Greet\n2 - Even\n3 - Calc\n4 - GCD\n5 - Progression\n0 - Exit");
             System.out.print("\nYour choice: ");
             String choice = scanner.nextLine();
 
@@ -26,19 +26,11 @@ public class App {
                 engine.start(scanner, cli, new Calc());
             } else if (choice.equals("4")) {
                 engine.start(scanner, cli, new GCD());
+            } else if (choice.equals("5")) {
+                engine.start(scanner, cli, new Progression());
             } else if (choice.equals("0")) {
                 return;
             }
         }
     }
 }
-
-// Please enter the game number and press Enter. - начало запучтив ./app
-// 1 - Greet
-// 2 - Even
-// 3 - Calc
-// 4 - GCD
-// 5 - Progression
-// 6 - Prime
-// 0 - Exit
-// Your choice: 5
