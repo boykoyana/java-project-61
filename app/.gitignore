@@ -28,9 +28,6 @@ bin
 .gradle
 .project
 
-# Ignore Gradle build output directory
-build
-
 *.db
 
 .classpath
