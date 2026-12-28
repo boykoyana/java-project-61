@@ -1,37 +1,36 @@
 package hexlet.code.games;
 
+import hexlet.code.Engine;
 import java.util.Random;
+import java.util.Scanner;
 
-public class Progression implements Game {
-    private final Random random = new Random();
-    private final int length = 10; // длина прогрессии
-    private int start;
-    private int step;
-    private int hideIndex;
+public class Progression {
+    private static final Random random = new Random();
+    private static final int length = 10; // длина прогрессии
+    private static final int ROUNDS = 3; // кол-во раундов, чтобы выйграть
 
-    public String getRules() {
-        return "What number is missing in the progression?";
-    }
+    public static void progrGame(Scanner scanner, String name) {
+        String[][] rounds = new String[ROUNDS][2];
 
-    public String getQuestion() {
-        start = random.nextInt(20) + 1;
-        step = random.nextInt(9) + 1; // шаг в прогрессии
-        hideIndex = random.nextInt(length); // индекс числа, которое скроем
-        String result = "";
+        for (var i = 0; i < ROUNDS; i++) {
+            int start = random.nextInt(20) + 1;
+            int step = random.nextInt(9) + 1; // шаг в прогрессии
+            int hideIndex = random.nextInt(length); // индекс числа, которое скроем
+            String result = "";
+            int correctAnswer = start + hideIndex * step;
 
-        for (int index = 0; index < length; index++) {
-            int currentElement = start + index * step;
-            if (index == hideIndex) {
-                result += ".." + " ";
-            } else {
-                result += +currentElement + " ";
+            for (int index = 0; index < length; index++) {
+                int currentElement = start + index * step;
+                if (index == hideIndex) {
+                    result += ".." + " ";
+                } else {
+                    result += +currentElement + " ";
+                }
             }
+            rounds[i][0] = result; // вопрос
+            rounds[i][1] = String.valueOf(correctAnswer); // правильный ответ
         }
-        return result;
-    }
 
-    public String getCorrectAnswer() {
-        int correctAnswer = start + hideIndex * step;
-        return String.valueOf(correctAnswer);
+        Engine.start("What number is missing in the progression?", rounds, scanner, name);
     }
 }
