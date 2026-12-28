@@ -14,7 +14,7 @@ public class Cli {
         return name;
     }
 
-    public void handleInput(Scanner scanner) {
+    public void greet(Scanner scanner) {
         System.out.println("\nWelcome to the Brain Games!");
         System.out.print("May I have your name? ");
         readName(scanner);

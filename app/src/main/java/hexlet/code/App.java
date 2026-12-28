@@ -9,29 +9,43 @@ import java.util.Scanner;
 public class App {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        Engine engine = new Engine();
         Cli cli = new Cli();
 
         System.out.print("Please enter the game number and press Enter.");
         System.out.print(
                 "\n1 - Greet\n2 - Even\n3 - Calc\n4 - GCD\n5 - Progression\n6 - Prime\n0 - Exit");
         System.out.print("\nYour choice: ");
-        String choice = scanner.nextLine();
+        String selectedGame = scanner.nextLine();
+        String name = "";
 
-        if (choice.equals("1")) {
-            cli.handleInput(scanner);
-        } else if (choice.equals("2")) {
-            engine.start(scanner, cli, new Even());
-        } else if (choice.equals("3")) {
-            engine.start(scanner, cli, new Calc());
-        } else if (choice.equals("4")) {
-            engine.start(scanner, cli, new GCD());
-        } else if (choice.equals("5")) {
-            engine.start(scanner, cli, new Progression());
-        } else if (choice.equals("6")) {
-            engine.start(scanner, cli, new Prime());
-        } else if (choice.equals("0")) {
-            return;
+        if (!(selectedGame.equalsIgnoreCase("1")) & !(selectedGame.equalsIgnoreCase("0"))) {
+            System.out.println("\nWelcome to the Brain Games!");
+            System.out.print("May I have your name? ");
+            name = scanner.nextLine();
+            System.out.println("Hello, " + name + "!");
+        }
+
+        switch (selectedGame) {
+            case "1":
+                cli.greet(scanner);
+                break;
+            case "2":
+                Even.evenGame(scanner, name);
+                break;
+            case "3":
+                Calc.calcGame(scanner, name);
+                break;
+            case "4":
+                GCD.gcdGame(scanner, name);
+                break;
+            case "5":
+                Progression.progrGame(scanner, name);
+                break;
+            case "6":
+                Prime.primeGame(scanner, name);
+                break;
+            case "0":
+                break;
         }
     }
 }
