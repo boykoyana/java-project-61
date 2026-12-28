@@ -1,30 +1,38 @@
 package hexlet.code.games;
 
+import hexlet.code.Engine;
 import java.util.Random;
+import java.util.Scanner;
 
-public class Prime implements Game {
-    private final Random random = new Random();
-    private int number;
+public class Prime {
+    private static final Random random = new Random();
+    private static final int ROUNDS = 3; // кол-во раундов, чтобы выйграть
 
-    public String getRules() {
-        return "Answer 'yes' if given number is prime. Otherwise answer 'no'.";
-    }
+    public static void primeGame(Scanner scanner, String name) {
+        String[][] rounds = new String[ROUNDS][2];
 
-    public String getQuestion() {
-        number = random.nextInt(50);
-        return String.valueOf(number);
-    }
+        for (var i = 0; i < ROUNDS; i++) {
+            int number = random.nextInt(50);
+            String result = "yes";
 
-    public String getCorrectAnswer() {
-        if (number < 2) {
-            return "no";
-        }
-
-        for (var i = 2; i <= number / 2; i++) {
-            if (number % i == 0) {
-                return "no";
+            if (number < 2) {
+                result = "no";
             }
+
+            for (var index = 2; index <= number / 2; index++) {
+                if (number % index == 0) {
+                    result = "no";
+                }
+            }
+
+            rounds[i][0] = String.valueOf(number); // вопрос
+            rounds[i][1] = String.valueOf(result); // правильный ответ
         }
-        return "yes";
+
+        Engine.start(
+                "Answer 'yes' if given number is prime. Otherwise answer 'no'.",
+                rounds,
+                scanner,
+                name);
     }
 }
