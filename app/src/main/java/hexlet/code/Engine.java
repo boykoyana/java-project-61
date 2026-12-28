@@ -1,20 +1,17 @@
 package hexlet.code;
 
-import hexlet.code.games.*;
 import java.util.Scanner;
 
 public class Engine {
-    private static final int ROUNDS = 3; // кол-во раундов для победы
+    public static void start(String rules, String[][] rounds, Scanner scanner, String name) {
+        System.out.println(rules);
 
-    public void start(Scanner scanner, Cli cli, Game game) {
-        cli.handleInput(scanner);
-        System.out.println(game.getRules());
+        for (String[] round : rounds) {
+            String question = round[0];
+            String correctAnswer = round[1];
 
-        int numRounds = 0; // Кол-во пройденных раундов
-        while (numRounds < ROUNDS) {
-            System.out.print("Question: " + game.getQuestion() + "\nYour answer: ");
+            System.out.print("Question: " + question + "\nYour answer: ");
             String answer = scanner.nextLine();
-            String correctAnswer = game.getCorrectAnswer();
 
             // Проверка формата ответа для игры Even и Prime
             if (correctAnswer.equalsIgnoreCase("no") || correctAnswer.equalsIgnoreCase("yes")) {
@@ -27,7 +24,6 @@ public class Engine {
             // Проверка ответа игрока с правильным ответом
             if (answer.equalsIgnoreCase(correctAnswer)) {
                 System.out.println("Correct!");
-                numRounds++;
             } else {
                 System.out.println(
                         "'"
@@ -35,11 +31,11 @@ public class Engine {
                                 + "' is the wrong answer ;(. The correct answer was '"
                                 + correctAnswer
                                 + "'.");
-                System.out.println("Let's try again, " + cli.getName() + "!\n");
+                System.out.println("Let's try again, " + name + "!\n");
                 return;
             }
         }
-        System.out.println("Congratulations, " + cli.getName() + "!\n");
+        System.out.println("Congratulations, " + name + "!\n");
         return;
     }
 }
