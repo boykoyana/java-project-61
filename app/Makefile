@@ -1,4 +1,4 @@
-.PHONY: build install
+.PHONY: build install linter linter-fix
 
 build:
 	./gradlew build
@@ -9,6 +9,8 @@ install:
 
 linter:
 	./gradlew spotlessCheck
+
+linter-fix:
 	./gradlew spotlessApply 
 
 run-dist:
