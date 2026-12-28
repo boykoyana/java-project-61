@@ -1,31 +1,31 @@
 // Игра "наибольший общий делитель (НОД)"
 package hexlet.code.games;
 
+import hexlet.code.Engine;
 import java.util.Random;
+import java.util.Scanner;
 
-public class GCD implements Game {
-    private final Random random = new Random();
-    private int a;
-    private int b;
-    private String quest;
+public class GCD {
+    private static final Random random = new Random();
+    private static final int ROUNDS = 3; // кол-во раундов, чтобы выйграть
 
-    public String getRules() {
-        return "Find the greatest common divisor of given numbers.";
-    }
+    public static void gcdGame(Scanner scanner, String name) {
+        String[][] rounds = new String[ROUNDS][2];
 
-    public String getQuestion() {
-        a = Math.abs(random.nextInt(99) + 1); // Случайное число
-        b = Math.abs(random.nextInt(50) + 1); // Случайное число
-        quest = a + " " + b;
-        return quest;
-    }
+        for (var i = 0; i < ROUNDS; i++) {
+            int a = Math.abs(random.nextInt(99) + 1); // Случайное число
+            int b = Math.abs(random.nextInt(50) + 1); // Случайное число
+            rounds[i][0] = a + " " + b; // вопрос
 
-    public String getCorrectAnswer() {
-        while (b != 0) {
-            int temp = b;
-            b = a % b;
-            a = temp;
+            while (b != 0) {
+                int temp = b;
+                b = a % b;
+                a = temp;
+            }
+
+            rounds[i][1] = String.valueOf(a); // правильный ответ
         }
-        return String.valueOf(a);
+
+        Engine.start("Find the greatest common divisor of given numbers.", rounds, scanner, name);
     }
 }
